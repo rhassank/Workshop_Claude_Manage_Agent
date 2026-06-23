@@ -1,0 +1,5 @@
+Merge both XLS files and make sure all the data is cleaned, accurate, and properly formatted.
+
+If the files use different currencies, find the latest exchange rates from the internet and convert the values consistently.
+
+Then create a simple HTML dashboard for management that allows them to compare the revenue of both companies.

@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Revenue Comparison Dashboard — Acme vs NorthStar</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  :root {
+    --acme:    #2563EB;
+    --acme-lt: #DBEAFE;
+    --ns:      #059669;
+    --ns-lt:   #D1FAE5;
+    --bg:      #F8FAFC;
+    --card:    #FFFFFF;
+    --border:  #E2E8F0;
+    --text:    #1E293B;
+    --muted:   #64748B;
+    --red:     #DC2626;
+    --green:   #16A34A;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+         background: var(--bg); color: var(--text); font-size: 14px; }
+
+  header {
+    background: linear-gradient(135deg, #1E3A5F 0%, #2563EB 100%);
+    color: #fff; padding: 24px 32px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  header h1 { font-size: 22px; font-weight: 700; }
+  header .meta { font-size: 12px; opacity: .75; margin-top: 4px; }
+  .badge { background: rgba(255,255,255,.18); border-radius: 20px;
+           padding: 4px 12px; font-size: 12px; font-weight: 600; }
+
+  .container { max-width: 1280px; margin: 0 auto; padding: 28px 24px; }
+
+  /* ── KPI Cards ── */
+  .kpi-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; margin-bottom: 28px; }
+  .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+         padding: 20px; position: relative; overflow: hidden; }
+  .kpi::before { content:''; position:absolute; top:0; left:0; width:4px; height:100%;
+                  background: var(--accent, #2563EB); }
+  .kpi .label { font-size: 11px; font-weight: 600; text-transform: uppercase;
+                letter-spacing:.5px; color: var(--muted); margin-bottom: 8px; }
+  .kpi .value { font-size: 26px; font-weight: 800; }
+  .kpi .sub { font-size: 11px; color: var(--muted); margin-top: 4px; }
+  .kpi .tag { display:inline-block; padding: 2px 8px; border-radius:12px;
+               font-size:11px; font-weight:600; margin-top:6px; }
+  .tag.pos { background:var(--ns-lt); color:var(--green); }
+  .tag.neg { background:#FEE2E2; color:var(--red); }
+
+  /* ── Section headers ── */
+  .section-title { font-size: 16px; font-weight: 700; margin-bottom: 16px;
+                   display:flex; align-items:center; gap:8px; }
+  .dot { width:10px; height:10px; border-radius:50%; }
+
+  /* ── Charts row ── */
+  .charts-row { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; margin-bottom: 28px; }
+  .card { background: var(--card); border: 1px solid var(--border);
+          border-radius: 12px; padding: 22px; }
+  .card h3 { font-size: 14px; font-weight: 700; margin-bottom: 18px; color: var(--text); }
+
+  canvas { max-height: 280px; }
+
+  /* ── Bottom row ── */
+  .bottom-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 28px; }
+
+  /* ── Table ── */
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th { background:#F1F5F9; font-weight:700; font-size:11px; text-transform:uppercase;
+       letter-spacing:.4px; color:var(--muted); padding:10px 12px; text-align:left;
+       border-bottom: 2px solid var(--border); }
+  td { padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align:middle; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #F8FAFC; }
+  .co-badge { display:inline-block; padding:2px 9px; border-radius:20px; font-size:11px; font-weight:700; }
+  .acme-badge { background:var(--acme-lt); color:var(--acme); }
+  .ns-badge   { background:var(--ns-lt);   color:var(--ns); }
+
+  /* ── Filters ── */
+  .filters { display:flex; gap:12px; margin-bottom:20px; flex-wrap:wrap; align-items:center; }
+  .filters label { font-size:12px; font-weight:600; color:var(--muted); }
+  select, button {
+    padding: 7px 12px; border-radius:8px; border:1px solid var(--border);
+    font-size:13px; background:#fff; cursor:pointer; color:var(--text);
+  }
+  select:focus, button:focus { outline:none; border-color:#2563EB; }
+  button.active, button:hover { background:#2563EB; color:#fff; border-color:#2563EB; }
+
+  /* ── Toggle buttons ── */
+  .toggle-group { display:flex; gap:4px; background:#F1F5F9; border-radius:8px; padding:3px; }
+  .toggle-group button { background:transparent; border:none; padding:5px 14px;
+                         border-radius:6px; font-size:12px; font-weight:600; color:var(--muted); }
+  .toggle-group button.active { background:#fff; color:var(--text); box-shadow:0 1px 3px rgba(0,0,0,.1); }
+
+  /* ── Info banner ── */
+  .info-banner { background:#EFF6FF; border:1px solid #BFDBFE; border-radius:8px;
+                 padding:10px 16px; font-size:12px; color:#1D4ED8; margin-bottom:22px; }
+  .info-banner strong { font-weight:700; }
+
+  /* ── Footnote ── */
+  footer { text-align:center; font-size:11px; color:var(--muted); padding: 16px 0 32px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Revenue Comparison Dashboard</h1>
+    <div class="meta">Acme Holdings GmbH &nbsp;·&nbsp; NorthStar Industries, Inc. &nbsp;·&nbsp; FY 2024–2025</div>
+  </div>
+  <span class="badge">Management View</span>
+</header>
+
+<div class="container">
+
+  <div class="info-banner">
+    <strong>Currency note:</strong> Acme Holdings figures originally in EUR, converted to USD at <strong>1 EUR = 1.14 USD</strong> (live rate fetched 2026-06-23). All values below are in USD.
+  </div>
+
+  <!-- KPI Cards -->
+  <div class="kpi-grid">
+    <div class="kpi" style="--accent:#2563EB">
+      <div class="label">Acme — Total Revenue</div>
+      <div class="value">$6.50M</div>
+      <div class="sub">FY 2024–2025 · EUR→USD</div>
+      <span class="tag pos">+▲ Profitable</span>
+    </div>
+    <div class="kpi" style="--accent:#059669">
+      <div class="label">NorthStar — Total Revenue</div>
+      <div class="value">$27.23M</div>
+      <div class="sub">FY 2025 · USD native</div>
+      <span class="tag pos">4.2× Acme revenue</span>
+    </div>
+    <div class="kpi" style="--accent:#2563EB">
+      <div class="label">Acme — Net Profit</div>
+      <div class="value">$4.28M</div>
+      <div class="sub">Margin: 65.9%</div>
+      <span class="tag pos">▲ Strong</span>
+    </div>
+    <div class="kpi" style="--accent:#059669">
+      <div class="label">NorthStar — Net Profit</div>
+      <div class="value" style="color:var(--red)">−$0.71M</div>
+      <div class="sub">Expenses exceed revenue</div>
+      <span class="tag neg">▼ Loss</span>
+    </div>
+  </div>
+
+  <!-- Monthly Revenue Trend -->
+  <div class="charts-row">
+    <div class="card">
+      <h3>Monthly Revenue — Acme vs NorthStar (USD)</h3>
+      <div class="filters">
+        <div class="toggle-group" id="chartToggle">
+          <button class="active" onclick="setChartType('bar',this)">Bar</button>
+          <button onclick="setChartType('line',this)">Line</button>
+        </div>
+      </div>
+      <canvas id="monthlyChart"></canvas>
+    </div>
+    <div class="card">
+      <h3>Revenue Share</h3>
+      <canvas id="pieChart"></canvas>
+      <div style="display:flex;gap:16px;justify-content:center;margin-top:14px;font-size:12px;">
+        <span><span style="display:inline-block;width:12px;height:12px;background:#2563EB;border-radius:3px;margin-right:5px;vertical-align:middle;"></span>Acme (19.3%)</span>
+        <span><span style="display:inline-block;width:12px;height:12px;background:#059669;border-radius:3px;margin-right:5px;vertical-align:middle;"></span>NorthStar (80.7%)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Revenue vs Expenses + NorthStar by Product -->
+  <div class="bottom-row">
+    <div class="card">
+      <h3>Revenue vs Expenses Comparison (USD)</h3>
+      <canvas id="revenueExpChart"></canvas>
+    </div>
+    <div class="card">
+      <h3>NorthStar Revenue by Product Line</h3>
+      <canvas id="productChart"></canvas>
+    </div>
+  </div>
+
+  <!-- Monthly breakdown table -->
+  <div class="card" style="margin-bottom:28px;">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+      <h3 style="margin-bottom:0;">Monthly Revenue Breakdown (USD)</h3>
+      <div class="filters" style="margin:0;">
+        <label>Filter:</label>
+        <select id="companyFilter" onchange="filterTable()">
+          <option value="all">Both Companies</option>
+          <option value="acme">Acme Holdings</option>
+          <option value="ns">NorthStar Industries</option>
+        </select>
+      </div>
+    </div>
+    <div style="overflow-x:auto;">
+      <table id="monthlyTable">
+        <thead>
+          <tr>
+            <th>Month</th>
+            <th>Acme Revenue (USD)</th>
+            <th>NorthStar Revenue (USD)</th>
+            <th>Combined (USD)</th>
+            <th>Leader</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<footer>Data source: Acme_Holdings_Financials_2024_2025.xlsx · NorthStar_Industries_FY2025.xlsx &nbsp;|&nbsp; Exchange rate: 1 EUR = 1.14 USD (2026-06-23) &nbsp;|&nbsp; All amounts in USD</footer>
+
+<script>
+// ── Raw monthly data ──────────────────────────────────────────────────────────
+const monthlyData = {
+  "2024-01": { acme: 162921.94, ns: 0.0 },
+  "2024-02": { acme: 244923.29, ns: 0.0 },
+  "2024-03": { acme: 222488.12, ns: 0.0 },
+  "2024-04": { acme: 267654.97, ns: 0.0 },
+  "2024-05": { acme: 320006.26, ns: 0.0 },
+  "2024-06": { acme: 196390.81, ns: 0.0 },
+  "2024-07": { acme: 202140.29, ns: 0.0 },
+  "2024-08": { acme: 235362.21, ns: 0.0 },
+  "2024-09": { acme: 303857.55, ns: 0.0 },
+  "2024-10": { acme: 363090.88, ns: 0.0 },
+  "2024-11": { acme: 236680.04, ns: 0.0 },
+  "2024-12": { acme: 319738.97, ns: 0.0 },
+  "2025-01": { acme: 212603.27, ns: 1716249.88 },
+  "2025-02": { acme: 341129.17, ns: 1879495.40 },
+  "2025-03": { acme: 294117.94, ns: 1758462.89 },
+  "2025-04": { acme: 283534.45, ns: 2153745.51 },
+  "2025-05": { acme: 235711.85, ns: 2328941.81 },
+  "2025-06": { acme: 300714.40, ns: 2189666.65 },
+  "2025-07": { acme: 173352.25, ns: 2155126.81 },
+  "2025-08": { acme: 195914.75, ns: 1874550.97 },
+  "2025-09": { acme: 185411.13, ns: 2501948.81 },
+  "2025-10": { acme: 335493.22, ns: 2707905.36 },
+  "2025-11": { acme: 363222.70, ns: 2914555.99 },
+  "2025-12": { acme: 504278.04, ns: 3046042.14 },
+};
+
+// Totals for KPIs (computed from actual data)
+const acmeTotalRev  = 6500738;
+const nsTotalRev    = 27226692;
+const acmeTotalExp  = 2217214;
+const nsTotalExp    = 27936674;
+
+const months = Object.keys(monthlyData).sort();
+const labels = months.map(m => {
+  const [y,mo] = m.split('-');
+  return new Date(+y, +mo-1).toLocaleString('en', {month:'short', year:'2-digit'});
+});
+const acmeVals = months.map(m => monthlyData[m].acme);
+const nsVals   = months.map(m => monthlyData[m].ns);
+
+// ── Monthly bar/line chart ────────────────────────────────────────────────────
+let monthlyChart;
+function buildMonthlyChart(type='bar') {
+  const ctx = document.getElementById('monthlyChart').getContext('2d');
+  if (monthlyChart) monthlyChart.destroy();
+  monthlyChart = new Chart(ctx, {
+    type,
+    data: {
+      labels,
+      datasets: [
+        { label:'Acme Holdings', data: acmeVals, backgroundColor:'#2563EB', borderColor:'#2563EB',
+          borderWidth: type==='line'?2:0, fill: type==='line'?false:true,
+          tension:.3, pointRadius: type==='line'?3:0 },
+        { label:'NorthStar Industries', data: nsVals, backgroundColor:'#059669', borderColor:'#059669',
+          borderWidth: type==='line'?2:0, fill: type==='line'?false:true,
+          tension:.3, pointRadius: type==='line'?3:0 },
+      ]
+    },
+    options: {
+      responsive:true, maintainAspectRatio:true,
+      plugins: { legend:{position:'top', labels:{font:{size:12}}}, tooltip:{
+        callbacks:{ label: ctx => ` ${ctx.dataset.label}: $${(ctx.parsed.y/1000).toFixed(0)}K` }
+      }},
+      scales: {
+        x:{ grid:{display:false}, ticks:{font:{size:11}} },
+        y:{ ticks:{ callback: v => '$'+Math.round(v/1000)+'K', font:{size:11} }, grid:{color:'#F1F5F9'} }
+      }
+    }
+  });
+}
+buildMonthlyChart('bar');
+
+function setChartType(type, btn) {
+  document.querySelectorAll('#chartToggle button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  buildMonthlyChart(type);
+}
+
+// ── Pie chart ─────────────────────────────────────────────────────────────────
+new Chart(document.getElementById('pieChart').getContext('2d'), {
+  type:'doughnut',
+  data:{
+    labels:['Acme Holdings','NorthStar Industries'],
+    datasets:[{ data:[acmeTotalRev, nsTotalRev], backgroundColor:['#2563EB','#059669'],
+                borderWidth:3, borderColor:'#fff', hoverOffset:6 }]
+  },
+  options:{
+    responsive:true, maintainAspectRatio:true, cutout:'60%',
+    plugins:{ legend:{display:false}, tooltip:{
+      callbacks:{ label: ctx => ` $${(ctx.parsed/1e6).toFixed(2)}M (${(ctx.parsed/(acmeTotalRev+nsTotalRev)*100).toFixed(1)}%)` }
+    }}
+  }
+});
+
+// ── Revenue vs Expenses grouped bar ──────────────────────────────────────────
+new Chart(document.getElementById('revenueExpChart').getContext('2d'), {
+  type:'bar',
+  data:{
+    labels:['Acme Holdings','NorthStar Industries'],
+    datasets:[
+      { label:'Revenue', data:[acmeTotalRev, nsTotalRev], backgroundColor:['#2563EB','#059669'] },
+      { label:'Expenses', data:[acmeTotalExp, nsTotalExp], backgroundColor:['#93C5FD','#6EE7B7'] },
+    ]
+  },
+  options:{
+    responsive:true, maintainAspectRatio:true,
+    plugins:{ legend:{position:'top'}, tooltip:{
+      callbacks:{ label: ctx => ` ${ctx.dataset.label}: $${(ctx.parsed.y/1e6).toFixed(2)}M` }
+    }},
+    scales:{
+      x:{grid:{display:false}},
+      y:{ticks:{callback:v=>'$'+(v/1e6).toFixed(1)+'M'}, grid:{color:'#F1F5F9'}}
+    }
+  }
+});
+
+// ── NorthStar by product line ─────────────────────────────────────────────────
+const products = {
+  'Energy Storage':     6833988,
+  'Solar Inverters':    6241737,
+  'Industrial Sensors': 5425842,
+  'Smart HVAC':         4543023,
+  'Building Automation':4182103,
+};
+new Chart(document.getElementById('productChart').getContext('2d'), {
+  type:'bar',
+  data:{
+    labels: Object.keys(products),
+    datasets:[{ label:'Revenue (USD)', data: Object.values(products),
+      backgroundColor:['#059669','#10B981','#34D399','#6EE7B7','#A7F3D0'],
+      borderRadius:5 }]
+  },
+  options:{
+    indexAxis:'y', responsive:true, maintainAspectRatio:true,
+    plugins:{legend:{display:false}, tooltip:{
+      callbacks:{ label: ctx => ` $${(ctx.parsed.x/1e6).toFixed(2)}M` }
+    }},
+    scales:{
+      x:{ticks:{callback:v=>'$'+(v/1e6).toFixed(1)+'M'}, grid:{color:'#F1F5F9'}},
+      y:{grid:{display:false}}
+    }
+  }
+});
+
+// ── Monthly table ─────────────────────────────────────────────────────────────
+function fmt(v) {
+  if (!v) return '<span style="color:#94A3B8">—</span>';
+  return '$' + v.toLocaleString('en-US', {minimumFractionDigits:0, maximumFractionDigits:0});
+}
+
+function filterTable() {
+  const filter = document.getElementById('companyFilter').value;
+  const tbody = document.getElementById('tableBody');
+  tbody.innerHTML = '';
+  months.forEach(m => {
+    const a = monthlyData[m].acme;
+    const n = monthlyData[m].ns;
+    const total = a + n;
+    const leader = a > n ? '<span class="co-badge acme-badge">Acme</span>'
+                         : n > a ? '<span class="co-badge ns-badge">NorthStar</span>'
+                         : '—';
+    const [yr, mo] = m.split('-');
+    const label = new Date(+yr, +mo-1).toLocaleString('en',{month:'long', year:'numeric'});
+
+    if (filter === 'acme' && !a) return;
+    if (filter === 'ns' && !n) return;
+
+    tbody.innerHTML += `<tr>
+      <td><strong>${label}</strong></td>
+      <td style="color:#2563EB;font-weight:600;">${fmt(a)}</td>
+      <td style="color:#059669;font-weight:600;">${fmt(n)}</td>
+      <td style="font-weight:700;">${fmt(total)}</td>
+      <td>${leader}</td>
+    </tr>`;
+  });
+
+  // Totals row
+  const acmeSum = months.reduce((s,m)=>s+monthlyData[m].acme,0);
+  const nsSum   = months.reduce((s,m)=>s+monthlyData[m].ns,0);
+  tbody.innerHTML += `<tr style="background:#F1F5F9;font-weight:700;">
+    <td>TOTAL</td>
+    <td style="color:#2563EB;">${fmt(acmeSum)}</td>
+    <td style="color:#059669;">${fmt(nsSum)}</td>
+    <td>${fmt(acmeSum+nsSum)}</td>
+    <td>—</td>
+  </tr>`;
+}
+filterTable();
+</script>
+</body>
+</html>

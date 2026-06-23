@@ -1,0 +1,5 @@
+Add a README.md file in each folder that explains, step by step, how to run the prompt using Claude Code and Claude Managed Agent to generate the expected output.
+
+Also create a well-structured main README.md file for the GitHub repository. The main README should clearly explain the project, setup instructions, usage steps, folder structure, and expected outputs.
+
+Mention in the documentation that the presentation is also generated using Claude.

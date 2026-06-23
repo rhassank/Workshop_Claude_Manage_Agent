@@ -1,0 +1,1 @@
+I want to create an agent that accepts a keyword and domain name from a user, searches Google for that keyword, and checks whether the user’s website appears within the first two pages of the search results.

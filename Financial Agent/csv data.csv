@@ -1,0 +1,81 @@
+Date,Type,Department,Category,Description,Amount (EUR),Region
+2024-01-01,Revenue,Sales,Subscriptions,Team plan renewal,"€26,869.16",EMEA
+2024-01-03,Expense,Sales,Travel & Entertainment,Sales trip - London,"€4,751.88",APAC
+2024-01-05,Revenue,Sales,Services,Support retainer,"€8,908.05",EMEA
+2024-01-07,Revenue,Sales,Subscriptions,New subscriber cohort,"€7,924.07",Americas
+2024-01-08,Expense,Operations,Office Rent,Hamburg office rent,"€7,602.42",EMEA
+2024-01-09,Revenue,Sales,Subscriptions,Team plan renewal,"€15,558.12",EMEA
+2024-01-09,Expense,Operations,Equipment,Laptops batch,"€2,909.33",Americas
+2024-01-11,Revenue,Sales,Product Sales,Enterprise license deal,"€52,267.13",EMEA
+2024-01-13,Expense,HR,Salaries,Contractor invoices,"€39,736.24",EMEA
+2024-01-18,Revenue,Sales,Licensing,Partner licensing,"€6,788.17",APAC
+2024-01-21,Expense,Operations,Utilities,Water & heating,€622.38,EMEA
+2024-01-21,Expense,Marketing,Marketing Spend,PR agency retainer,"€14,863.80",EMEA
+2024-01-23,Revenue,Engineering,Subscriptions,Team plan renewal,"€24,599.28",EMEA
+2024-01-23,Expense,Operations,Equipment,Laptops batch,"€7,139.55",EMEA
+2024-01-25,Expense,Operations,Equipment,Laptops batch,"€10,192.80",EMEA
+2024-02-02,Expense,Engineering,Software & SaaS,GitHub Enterprise,"€5,940.68",EMEA
+2024-02-03,Expense,HR,Training,Books & materials,"€3,355.22",Americas
+2024-02-03,Expense,HR,Salaries,Onboarding signing bonus,"€41,519.23",EMEA
+2024-02-05,Revenue,Engineering,Subscriptions,Team plan renewal,"€12,968.03",EMEA
+2024-02-05,Expense,Engineering,Cloud Infrastructure,Datadog monitoring,"€7,227.31",APAC
+2024-02-05,Expense,Finance,Professional Services,Recruiting agency,"€3,345.92",Americas
+2024-02-08,Expense,Engineering,Cloud Infrastructure,Azure services,"€4,757.00",EMEA
+2024-02-08,Expense,HR,Salaries,Onboarding signing bonus,"€34,138.47",EMEA
+2024-02-09,Revenue,Engineering,Product Sales,Annual contract,"€37,503.65",APAC
+2024-02-09,Revenue,Engineering,Licensing,Reseller royalty,"€12,584.78",EMEA
+2024-02-10,Revenue,Marketing,Services,Custom integration,"€10,994.97",EMEA
+2024-02-12,Revenue,Sales,Subscriptions,Annual SaaS plan,"€10,265.53",EMEA
+2024-02-15,Revenue,Engineering,Subscriptions,Premium tier,"€22,438.89",APAC
+2024-02-21,Revenue,Marketing,Product Sales,SMB package sale,"€34,899.03",EMEA
+2024-02-21,Revenue,Sales,Product Sales,Annual contract,"€18,568.72",Americas
+2024-02-21,Expense,Operations,Utilities,Water & heating,"€1,205.09",EMEA
+2024-02-24,Revenue,Sales,Licensing,Partner licensing,"€2,922.83",Americas
+2024-02-25,Revenue,Engineering,Subscriptions,Monthly SaaS plan,"€11,515.04",Americas
+2024-02-25,Expense,Sales,Travel & Entertainment,Sales trip - London,"€5,651.09",Americas
+2024-02-27,Revenue,Engineering,Product Sales,Upsell expansion,"€40,183.52",EMEA
+2024-02-28,Expense,Operations,Office Rent,Storage facility,"€6,846.13",EMEA
+2024-03-02,Revenue,Engineering,Licensing,OEM licensing,"€9,351.80",APAC
+2024-03-04,Revenue,Marketing,Services,Training workshop,"€8,576.98",EMEA
+2024-03-06,Revenue,Marketing,Licensing,API access fee,"€12,838.26",EMEA
+2024-03-06,Revenue,Marketing,Licensing,OEM licensing,"€13,466.29",APAC
+2024-03-08,Revenue,Sales,Product Sales,SMB package sale,"€52,363.66",EMEA
+2024-03-15,Revenue,Sales,Product Sales,Enterprise license deal,"€22,646.47",EMEA
+2024-03-15,Revenue,Sales,Product Sales,Annual contract,"€48,963.24",Americas
+2024-03-16,Expense,Engineering,Cloud Infrastructure,Azure services,"€6,458.04",EMEA
+2024-03-17,Expense,Engineering,Cloud Infrastructure,AWS hosting,"€2,464.39",APAC
+2024-03-17,Expense,Engineering,Software & SaaS,Slack subscription,"€4,741.03",EMEA
+2024-03-19,Expense,Sales,Travel & Entertainment,Client dinner,"€5,915.32",EMEA
+2024-03-19,Expense,Operations,Equipment,Server hardware,"€1,174.76",EMEA
+2024-03-19,Expense,Operations,Utilities,Security service,€939.79,EMEA
+2024-03-20,Expense,HR,Training,Online courses,"€1,104.21",Americas
+2024-03-20,Expense,Engineering,Software & SaaS,Figma seats,€880.08,APAC
+2024-03-21,Expense,Operations,Utilities,Water & heating,€512.27,EMEA
+2024-03-22,Revenue,Sales,Subscriptions,Monthly SaaS plan,"€26,958.32",EMEA
+2024-03-22,Expense,Engineering,Software & SaaS,GitHub Enterprise,"€5,160.52",EMEA
+2024-03-23,Expense,Marketing,Marketing Spend,Trade show booth,"€4,725.20",EMEA
+2024-04-01,Expense,Operations,Office Rent,Hamburg office rent,"€8,838.74",Americas
+2024-04-02,Expense,Engineering,Software & SaaS,Notion team plan,"€3,634.27",EMEA
+2024-04-03,Revenue,Marketing,Licensing,White-label fee,"€13,646.49",EMEA
+2024-04-03,Revenue,Sales,Subscriptions,New subscriber cohort,"€8,570.87",EMEA
+2024-04-04,Revenue,Sales,Subscriptions,Premium tier,"€34,400.82",EMEA
+2024-04-06,Revenue,Marketing,Licensing,Partner licensing,"€7,713.11",Americas
+2024-04-07,Expense,HR,Salaries,Bonuses paid,"€43,222.06",Americas
+2024-04-08,Expense,Operations,Office Rent,Hamburg office rent,"€8,974.78",APAC
+2024-04-09,Revenue,Sales,Product Sales,Upsell expansion,"€41,391.13",EMEA
+2024-04-09,Revenue,Sales,Product Sales,Annual contract,"€21,670.14",Americas
+2024-04-09,Expense,Sales,Travel & Entertainment,Client visit - Paris,"€2,752.12",APAC
+2024-04-14,Revenue,Sales,Subscriptions,Monthly SaaS plan,"€23,777.61",EMEA
+2024-04-14,Expense,Operations,Equipment,Office furniture,"€9,711.14",EMEA
+2024-04-21,Revenue,Engineering,Subscriptions,Monthly SaaS plan,"€35,954.87",Americas
+2024-04-27,Expense,Finance,Professional Services,Tax advisory,"€4,572.72",EMEA
+2024-04-28,Revenue,Sales,Product Sales,Upsell expansion,"€47,660.02",EMEA
+2024-04-28,Expense,Operations,Equipment,Server hardware,"€9,684.44",APAC
+2024-05-05,Expense,Sales,Travel & Entertainment,Client visit - Paris,"€5,084.18",EMEA
+2024-05-06,Revenue,Engineering,Product Sales,Volume order,"€62,833.46",EMEA
+2024-05-07,Revenue,Marketing,Services,Consulting engagement,"€17,230.52",Americas
+2024-05-08,Expense,Engineering,Software & SaaS,GitHub Enterprise,"€6,596.77",Americas
+2024-05-10,Revenue,Marketing,Licensing,Partner licensing,"€11,123.60",Americas
+2024-05-10,Expense,Operations,Office Rent,Storage facility,"€8,215.85",Americas
+2024-05-11,Revenue,Engineering,Product Sales,Volume order,"€48,077.94",Americas
+2024-05-14,Expense,Marketing,Marketing Spend,PR agency retainer,"€5,901.77",Americas

@@ -1,0 +1,3 @@
+Create an agent that can parse my CSV data and generate an executive summary of my revenue performance. The agent should also forecast the projected revenue for the full year based on the available data.
+
+If the user asks anything outside this scope, politely respond that the agent can only process financial data and generate executive summaries.
